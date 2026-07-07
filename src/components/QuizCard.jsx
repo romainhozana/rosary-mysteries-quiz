@@ -1,4 +1,4 @@
-export default function QuizCard({ title, subtitle, icon, color, colorSoft, stars = 0, onClick }) {
+export default function QuizCard({ title, subtitle, icon, emoji = '📖', color, colorSoft, stars = 0, onClick }) {
   return (
     <button
       onClick={onClick}
@@ -8,7 +8,7 @@ export default function QuizCard({ title, subtitle, icon, color, colorSoft, star
         className="w-14 h-14 rounded-full flex items-center justify-center shrink-0"
         style={{ backgroundColor: colorSoft, border: `2px solid ${color}` }}
       >
-        {icon ? <img src={icon} alt="" className="w-7 h-7" /> : <span className="text-2xl">📖</span>}
+        {icon ? <img src={icon} alt="" className="w-7 h-7" /> : <span className="text-2xl">{emoji}</span>}
       </div>
       <div className="flex-1">
         <p className="font-semibold text-slate-800">{title}</p>

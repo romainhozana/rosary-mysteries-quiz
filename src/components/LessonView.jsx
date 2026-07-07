@@ -1,22 +1,35 @@
 import { useState } from 'react'
 import QuestionCard from './QuestionCard'
 import OpenQuestionCard from './OpenQuestionCard'
+import InfoStep from './InfoStep'
 
 export default function LessonView({ title, questions, onBack, onComplete }) {
   const [current, setCurrent] = useState(0)
   const [results, setResults] = useState([])
 
-  function handleNext(isCorrect) {
-    const updated = [...results, { question: questions[current], isCorrect }]
-    setResults(updated)
+  const step = questions[current]
+  const countableTotal = questions.filter(q => q.kind !== 'info').length
+  const countablePosition = questions.slice(0, current + 1).filter(q => q.kind !== 'info').length
+  const completedCountable = questions.slice(0, current).filter(q => q.kind !== 'info').length
+  const progressPct = (completedCountable / countableTotal) * 100
+
+  function advance(updatedResults) {
     if (current + 1 >= questions.length) {
-      onComplete(updated)
+      onComplete(updatedResults)
     } else {
       setCurrent(current + 1)
     }
   }
 
-  const progressPct = (current / questions.length) * 100
+  function handleNext(isCorrect) {
+    const updated = [...results, { question: step, isCorrect }]
+    setResults(updated)
+    advance(updated)
+  }
+
+  function handleInfoContinue() {
+    advance(results)
+  }
 
   return (
     <div className="flex flex-col">
@@ -26,7 +39,7 @@ export default function LessonView({ title, questions, onBack, onComplete }) {
         </button>
         <span className="text-sm text-stone-500 font-semibold">{title}</span>
         <span className="text-sm text-stone-500 font-medium">
-          {current + 1} / {questions.length}
+          {step.kind === 'info' ? 'À propos' : `${countablePosition} / ${countableTotal}`}
         </span>
       </div>
 
@@ -37,10 +50,12 @@ export default function LessonView({ title, questions, onBack, onComplete }) {
         />
       </div>
 
-      {questions[current].format === 'open' ? (
-        <OpenQuestionCard key={current} question={questions[current]} onNext={handleNext} />
+      {step.kind === 'info' ? (
+        <InfoStep key={current} title={step.title} body={step.body} onContinue={handleInfoContinue} />
+      ) : step.format === 'open' ? (
+        <OpenQuestionCard key={current} question={step} onNext={handleNext} />
       ) : (
-        <QuestionCard key={current} question={questions[current]} onNext={handleNext} />
+        <QuestionCard key={current} question={step} onNext={handleNext} />
       )}
     </div>
   )

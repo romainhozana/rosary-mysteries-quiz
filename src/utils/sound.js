@@ -5,11 +5,12 @@ function getContext() {
   return ctx
 }
 
-function tone(freq, start, duration, gainValue = 0.15) {
+function tone(freq, start, duration, gainValue = 0.15, type = 'sine') {
   const audio = getContext()
+  if (audio.state === 'suspended') audio.resume()
   const osc = audio.createOscillator()
   const gain = audio.createGain()
-  osc.type = 'sine'
+  osc.type = type
   osc.frequency.value = freq
   gain.gain.setValueAtTime(gainValue, audio.currentTime + start)
   gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + start + duration)
@@ -26,6 +27,8 @@ export function playCorrect() {
 }
 
 export function playIncorrect() {
-  tone(220, 0, 0.18, 0.12) // A3
-  tone(196, 0.14, 0.22, 0.12) // G3
+  // Mid-range + triangle wave so it stays audible on small phone speakers,
+  // which reproduce low bass (the previous A3/G3 sine tones) very poorly.
+  tone(392, 0, 0.16, 0.2, 'triangle') // G4
+  tone(329.63, 0.13, 0.24, 0.2, 'triangle') // E4
 }

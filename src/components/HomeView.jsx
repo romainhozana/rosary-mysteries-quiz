@@ -46,6 +46,15 @@ export default function HomeView({ progress, onSelectLesson }) {
             stars={progress.stars('mixed')}
             onClick={() => onSelectLesson('mixed')}
           />
+          <QuizCard
+            title="Fruits des mystères"
+            subtitle="QCM · 6 questions au hasard sur les 20 fruits"
+            emoji="🍇"
+            color="#CA79F6"
+            colorSoft="#F0D1FF"
+            stars={progress.stars('fruits')}
+            onClick={() => onSelectLesson('fruits')}
+          />
         </div>
       </section>
 

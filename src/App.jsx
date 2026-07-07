@@ -2,7 +2,7 @@ import { useState } from 'react'
 import './index.css'
 import { FAMILIES } from './data/mysteries'
 import { useProgress } from './hooks/useProgress'
-import { buildFamilyLesson, buildMixedLesson, buildOpenLesson } from './utils/lesson'
+import { buildFamilyLesson, buildMixedLesson, buildOpenLesson, buildFruitsLesson } from './utils/lesson'
 import OnboardingView from './components/OnboardingView'
 import HomeView from './components/HomeView'
 import LessonView from './components/LessonView'
@@ -13,6 +13,7 @@ const ONBOARDING_KEY = 'quiz-mysteres-rosaire-onboarding'
 function buildLesson(lessonId) {
   if (lessonId === 'mixed') return buildMixedLesson(FAMILIES)
   if (lessonId === 'open') return buildOpenLesson(FAMILIES)
+  if (lessonId === 'fruits') return buildFruitsLesson(FAMILIES)
   const family = FAMILIES.find(f => f.id === lessonId)
   return buildFamilyLesson(family, FAMILIES)
 }
@@ -20,6 +21,7 @@ function buildLesson(lessonId) {
 function lessonTitle(lessonId) {
   if (lessonId === 'mixed') return 'Tous les mystères'
   if (lessonId === 'open') return 'Réponse libre'
+  if (lessonId === 'fruits') return 'Fruits des mystères'
   return `Mystères ${FAMILIES.find(f => f.id === lessonId).name}`
 }
 
