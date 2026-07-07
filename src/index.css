@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Nunito';
+  src: url('./assets/fonts/Nunito-Light.ttf') format('truetype');
+  font-weight: 300;
+}
+@font-face {
+  font-family: 'Nunito';
+  src: url('./assets/fonts/Nunito-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Nunito';
+  src: url('./assets/fonts/Nunito-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+}
+@font-face {
+  font-family: 'Nunito';
+  src: url('./assets/fonts/Nunito-Bold.ttf') format('truetype');
+  font-weight: 700;
+}
+
+@theme {
+  --font-sans: 'Nunito', sans-serif;
+
+  --color-rosary-medium: #ae0a4b;
+  --color-rosary-focus: #63003d;
+  --color-rosary-background: #fdeeed;
+  --color-rosary-background-focus: #f6d9d0;
+
+  --color-marie-accent: #fa6108;
+  --color-marie-focus: #e84f02;
+  --color-marie-light: #fff0d6;
+  --color-marie-lighter: #fff6e5;
+
+  --color-amber-focus: #ee9d2b;
+  --color-amber-soft: #fff4d5;
+
+  --color-cyan-focus: #0894b3;
+  --color-cyan-soft: #e7f9fb;
+
+  --color-green-correct: #3ea542;
+  --color-green-correct-soft: #e5f6e6;
+  --color-orange-incorrect: #f07900;
+  --color-orange-incorrect-soft: #fff0e0;
+}
+
+body {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+}
+
+.app-gradient-bg {
+  background-color: #fffdfb;
+  background-image:
+    radial-gradient(600px circle at 58% 30%, rgba(210, 234, 255, 0.55), transparent 60%),
+    radial-gradient(320px circle at 29% 22%, rgba(255, 102, 92, 0.14), transparent 100%),
+    radial-gradient(320px circle at 60% 22%, rgba(255, 152, 226, 0.2), transparent 100%),
+    radial-gradient(340px circle at 36% 8%, rgba(255, 241, 115, 0.3), transparent 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
